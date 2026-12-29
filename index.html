@@ -1,330 +1,864 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Expense Tracker</title>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#edf2f4;--card:#fff;--ink:#132a3a;--mute:#566b79;--line:#d3dee4;--acc:#1d5fd1;--on:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1a23;--card:#162530;--ink:#e6eef2;--mute:#9bb0bd;--line:#2b404e;--acc:#7aaaff;--on:#0e1a23}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1a23;--card:#162530;--ink:#e6eef2;--mute:#9bb0bd;--line:#2b404e;--acc:#7aaaff;--on:#0e1a23}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Golos Text",system-ui,sans-serif}
-main{max-width:1000px;margin:auto;padding:20px 14px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
-header,.wide{grid-column:1/-1}
-section{background:var(--card);border-radius:14px;padding:18px;min-width:0}
-h1,.total{font-family:Unbounded,system-ui,sans-serif;margin:0}
-h1{font-size:1rem}
-.total{font-size:clamp(1.8rem,7vw,3rem);margin:8px 0;overflow-wrap:anywhere}
-h2{font-size:1.05rem;margin:0 0 12px}
-input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;max-width:100%}
-button{cursor:pointer}
-button.main,button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-:disabled{opacity:.5}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row>.grow{flex:1 1 120px}
-form{display:grid;gap:8px}
-.mute{color:var(--mute);font-size:.9rem}
-.pie{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.pie svg{width:160px;flex:none}
-.legend{flex:1 1 200px}
-.li{display:flex;gap:8px;align-items:center;padding:4px 0}
-.li i{width:12px;height:12px;border-radius:3px;flex:none}
-.li span{flex:1;min-width:0;overflow-wrap:anywhere}
-.bars{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--line)}
-.bars div{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-width:0}
-.axis{display:flex;justify-content:space-between}
-.item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.item>div{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
-[hidden]{display:none!important}
-summary{cursor:pointer;font-weight:600}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Expense Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap"
+          rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #edf2f4;
+            --card: #fff;
+            --ink: #132a3a;
+            --mute: #566b79;
+            --line: #d3dee4;
+            --acc: #1d5fd1;
+            --on: #fff
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                color-scheme: dark;
+                --bg: #0e1a23;
+                --card: #162530;
+                --ink: #e6eef2;
+                --mute: #9bb0bd;
+                --line: #2b404e;
+                --acc: #7aaaff;
+                --on: #0e1a23
+            }
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #0e1a23;
+            --card: #162530;
+            --ink: #e6eef2;
+            --mute: #9bb0bd;
+            --line: #2b404e;
+            --acc: #7aaaff;
+            --on: #0e1a23
+        }
+
+        :root {
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        * {
+            box-sizing: inherit
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.45 "Golos Text", system-ui, sans-serif
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px 14px;
+            display: grid;
+            gap: 14px;
+            grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr))
+        }
+
+        header, .wide {
+            grid-column: 1/-1
+        }
+
+        section {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 18px;
+            min-width: 0
+        }
+
+        h1, .total {
+            font-family: Unbounded, system-ui, sans-serif;
+            margin: 0
+        }
+
+        h1 {
+            font-size: 1rem
+        }
+
+        .total {
+            font-size: clamp(1.8rem, 7vw, 3rem);
+            margin: 8px 0;
+            overflow-wrap: anywhere
+        }
+
+        h2 {
+            font-size: 1.05rem;
+            margin: 0 0 12px
+        }
+
+        input, select, button {
+            font: inherit;
+            color: var(--ink);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 8px 10px;
+            min-width: 0;
+            max-width: 100%
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button.main, button[aria-pressed=true] {
+            background: var(--acc);
+            border-color: var(--acc);
+            color: var(--on)
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--acc);
+            outline-offset: 2px
+        }
+
+        :disabled {
+            opacity: .5
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center
+        }
+
+        .row > .grow {
+            flex: 1 1 120px
+        }
+
+        form {
+            display: grid;
+            gap: 8px
+        }
+
+        .mute {
+            color: var(--mute);
+            font-size: .9rem
+        }
+
+        .pie {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center
+        }
+
+        .pie svg {
+            width: 160px;
+            flex: none
+        }
+
+        .legend {
+            flex: 1 1 200px
+        }
+
+        .li {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            padding: 4px 0
+        }
+
+        .li i {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            flex: none
+        }
+
+        .li span {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        .bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 170px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .bars div {
+            flex: 1;
+            background: var(--acc);
+            border-radius: 3px 3px 0 0;
+            min-width: 0
+        }
+
+        .axis {
+            display: flex;
+            justify-content: space-between
+        }
+
+        .item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            padding: 10px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .item > div {
+            flex: 1 1 180px;
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+    </style>
 </head>
 <body>
 <main>
-<header>
-  <h1>Expense Tracker</h1>
-  <p class="total" id="total">…</p>
-  <div class="mute" id="status">Loading…</div>
-  <button id="logout" hidden>Lock / sign out</button> <button id="bioon" hidden>Enable Face ID / Touch ID</button>
-  <div class="row" id="periods" style="margin-top:12px"></div>
-  <div class="row" id="filters" style="margin-top:8px"></div>
-  <div class="row" id="custom" style="margin-top:8px" hidden><label>From <input type="date" id="from"></label><label>to <input type="date" id="to"></label></div>
-  <div class="row" style="margin-top:8px"><label>Show totals in <select id="base"></select></label></div>
-</header>
+    <header>
+        <h1>Expense Tracker</h1>
+        <p class="total" id="total">…</p>
+        <div class="mute" id="status">Loading…</div>
+        <button id="logout" hidden>Lock / sign out</button>
+        <button id="bioon" hidden>Enable Face ID / Touch ID</button>
+        <div class="row" id="periods" style="margin-top:12px"></div>
+        <div class="row" id="filters" style="margin-top:8px"></div>
+        <div class="row" id="custom" style="margin-top:8px" hidden><label>From <input type="date"
+                                                                                      id="from"></label><label>to <input
+                type="date" id="to"></label></div>
+        <div class="row" style="margin-top:8px"><label>Show totals in <select id="base"></select></label></div>
+    </header>
 
-<section class="wide" id="loginbox" hidden><h2 id="ltitle">Sign in</h2>
-  <form id="login">
-    <div id="setup" style="display:grid;gap:8px"><input id="owner" placeholder="GitHub username" aria-label="GitHub username" autocapitalize="off"><input id="repo" placeholder="Private data repository, e.g. expense-data" aria-label="Data repository" autocapitalize="off"><input id="token" type="password" placeholder="Fine-grained access token" aria-label="Access token" autocomplete="off"></div>
-    <button type="button" class="main" id="bio" hidden>Unlock with Face ID / Touch ID</button>
-    <input id="pass" type="password" placeholder="Password" aria-label="Password" required><button class="main">Continue</button><button type="button" id="forget">Forget this device</button>
-  </form>
-</section>
+    <section class="wide" id="loginbox" hidden><h2 id="ltitle">Sign in</h2>
+        <form id="login">
+            <div id="setup" style="display:grid;gap:8px"><input id="owner" placeholder="GitHub username"
+                                                                aria-label="GitHub username" autocapitalize="off"><input
+                    id="repo" placeholder="Private data repository, e.g. expense-data" aria-label="Data repository"
+                    autocapitalize="off"><input id="token" type="password" placeholder="Fine-grained access token"
+                                                aria-label="Access token" autocomplete="off"></div>
+            <button type="button" class="main" id="bio" hidden>Unlock with Face ID / Touch ID</button>
+            <input id="pass" type="password" placeholder="Password" aria-label="Password" required>
+            <button class="main">Continue</button>
+            <button type="button" id="forget">Forget this device</button>
+        </form>
+    </section>
 
-<section>
-  <h2 id="ftitle">New payment</h2>
-  <form id="form">
-    <div class="row"><input class="grow" id="amount" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Amount" aria-label="Amount" required><select id="cur" aria-label="Currency"></select></div>
-    <div class="row"><select class="grow" id="cat" aria-label="Category"></select><button type="button" id="quickbtn">+ Category</button><input type="date" id="date" aria-label="Date" required></div>
-    <div class="row" id="newrow" hidden><input class="grow" id="quick" placeholder="New category name" aria-label="New category name" maxlength="30"><button type="button" id="quickadd">Add</button></div>
-    <div class="row" id="tags"></div>
-    <div class="row"><input class="grow" id="tag" placeholder="New tag, e.g. trip" aria-label="New tag" maxlength="30"><button type="button" id="tagadd">Add tag</button></div>
-    <input id="note" placeholder="Note (optional)" aria-label="Note" maxlength="100">
-    <div class="row"><button class="main grow" id="save">Add payment</button><button type="button" id="cancel" hidden>Cancel</button></div>
-  </form>
-</section>
+    <section>
+        <h2 id="ftitle">New payment</h2>
+        <form id="form">
+            <div class="row"><input class="grow" id="amount" type="number" step="0.01" min="0.01" inputmode="decimal"
+                                    placeholder="Amount" aria-label="Amount" required><select id="cur"
+                                                                                              aria-label="Currency"></select>
+            </div>
+            <div class="row"><select class="grow" id="cat" aria-label="Category"></select>
+                <button type="button" id="quickbtn">+ Category</button>
+                <input type="date" id="date" aria-label="Date" required></div>
+            <div class="row" id="newrow" hidden><input class="grow" id="quick" placeholder="New category name"
+                                                       aria-label="New category name" maxlength="30">
+                <button type="button" id="quickadd">Add</button>
+            </div>
+            <div class="row" id="tags"></div>
+            <div class="row"><input class="grow" id="tag" placeholder="New tag, e.g. trip" aria-label="New tag"
+                                    maxlength="30">
+                <button type="button" id="tagadd">Add tag</button>
+            </div>
+            <input id="note" placeholder="Note (optional)" aria-label="Note" maxlength="100">
+            <div class="row">
+                <button class="main grow" id="save">Add payment</button>
+                <button type="button" id="cancel" hidden>Cancel</button>
+            </div>
+        </form>
+    </section>
 
-<section><h2>By category</h2><div id="pie"></div></section>
-<section class="wide"><h2 id="btitle">Over time</h2><div id="bars"></div></section>
-<section class="wide"><h2>Payments in this period</h2><div id="list"></div></section>
+    <section><h2>By category</h2>
+        <div id="pie"></div>
+    </section>
+    <section class="wide"><h2 id="btitle">Over time</h2>
+        <div id="bars"></div>
+    </section>
+    <section class="wide"><h2>Payments in this period</h2>
+        <div id="list"></div>
+    </section>
 
-<section class="wide">
-  <details><summary>Categories, tags and exchange rates</summary>
-    <p>Categories <span class="mute">(removing one keeps it on saved payments)</span></p>
-    <div class="row" id="cats"></div>
-    <form id="catform" class="row" style="display:flex;margin-top:8px"><input class="grow" id="newcat" placeholder="Category name" aria-label="Category name" maxlength="30" required><button>Add category</button></form>
-    <p>Tags</p>
-    <div class="row" id="mytags"></div>
-    <p>Value of 1 unit of each currency in hryvnias (UAH) <span class="mute">(approximate starting rates, December 2026)</span></p>
-    <div class="row" id="rates"></div>
-    <form id="curform" class="row" style="display:flex;margin-top:8px"><input id="code" placeholder="Code, e.g. TRY" aria-label="Currency code" pattern="[A-Za-z]{3}" required size="12"><input class="grow" id="rate" type="number" step="any" min="0.000001" placeholder="Rate in UAH" aria-label="Rate in UAH" required><button>Add currency</button></form>
-  </details>
-</section>
+    <section class="wide">
+        <details>
+            <summary>Categories, tags and exchange rates</summary>
+            <p>Categories <span class="mute">(removing one keeps it on saved payments)</span></p>
+            <div class="row" id="cats"></div>
+            <form id="catform" class="row" style="display:flex;margin-top:8px"><input class="grow" id="newcat"
+                                                                                      placeholder="Category name"
+                                                                                      aria-label="Category name"
+                                                                                      maxlength="30" required>
+                <button>Add category</button>
+            </form>
+            <p>Tags</p>
+            <div class="row" id="mytags"></div>
+            <p>Value of 1 unit of each currency in hryvnias (UAH) <span class="mute">(approximate starting rates, December 2026)</span>
+            </p>
+            <div class="row" id="rates"></div>
+            <form id="curform" class="row" style="display:flex;margin-top:8px"><input id="code"
+                                                                                      placeholder="Code, e.g. TRY"
+                                                                                      aria-label="Currency code"
+                                                                                      pattern="[A-Za-z]{3}" required
+                                                                                      size="12"><input class="grow"
+                                                                                                       id="rate"
+                                                                                                       type="number"
+                                                                                                       step="any"
+                                                                                                       min="0.000001"
+                                                                                                       placeholder="Rate in UAH"
+                                                                                                       aria-label="Rate in UAH"
+                                                                                                       required>
+                <button>Add currency</button>
+            </form>
+        </details>
+    </section>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const DEF=['Groceries','Housing','Transport','Cafés & restaurants','Health','Entertainment','Clothing','Travel','Other'];
-const COL=['#2f6fe0','#e0702f','#1a9c76','#b4489e','#d4a017','#d6455d','#6a5acd','#2a9fc0','#7a8a2a','#8c6a55'];
-const RATES={UAH:1,USD:45.24,EUR:48.4,ALL:0.541,GBP:57.8,PLN:10.9,CHF:52};
-const blank=()=>({cats:[],tags:[],hidden:[],rates:{},base:'USD',ver:2});
-const sel=new Set();let tagf='';
-let items=[],cfg=blank(),period='month',editing=null,store=null;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const rates=()=>({...RATES,...cfg.rates});
-const cats=()=>[...new Set([...DEF,...cfg.cats,...items.map(i=>i.cat)])];
-const pick=()=>[...new Set([...DEF,...cfg.cats])].filter(c=>!cfg.hidden.includes(c));
-const usedTags=()=>[...new Set(items.flatMap(i=>i.tags||[]))];
-const chip=(attr,v,on,label=v)=>`<button type="button" data-${attr}="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
-const color=c=>COL[cats().indexOf(c)%COL.length];
-const conv=i=>i.amount*(rates()[i.cur]||0)/rates()[cfg.base];
-const money=(n,c=cfg.base)=>n.toLocaleString('en-US',{maximumFractionDigits:2})+' '+c;
-const opts=(el,list,val)=>{el.innerHTML=list.map(v=>`<option>${esc(v)}</option>`).join('');if(list.includes(val))el.value=val};
+    const $ = id => document.getElementById(id);
+    const DEF = ['Groceries', 'Housing', 'Transport', 'Cafés & restaurants', 'Health', 'Entertainment', 'Clothing', 'Travel', 'Other'];
+    const COL = ['#2f6fe0', '#e0702f', '#1a9c76', '#b4489e', '#d4a017', '#d6455d', '#6a5acd', '#2a9fc0', '#7a8a2a', '#8c6a55'];
+    const RATES = {UAH: 1, USD: 45.24, EUR: 48.4, ALL: 0.541, GBP: 57.8, PLN: 10.9, CHF: 52};
+    const blank = () => ({cats: [], tags: [], hidden: [], rates: {}, base: 'USD', ver: 2});
+    const sel = new Set();
+    let tagf = '';
+    let items = [], cfg = blank(), period = 'month', editing = null, store = null;
+    const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const rates = () => ({...RATES, ...cfg.rates});
+    const cats = () => [...new Set([...DEF, ...cfg.cats, ...items.map(i => i.cat)])];
+    const pick = () => [...new Set([...DEF, ...cfg.cats])].filter(c => !cfg.hidden.includes(c));
+    const usedTags = () => [...new Set(items.flatMap(i => i.tags || []))];
+    const chip = (attr, v, on, label = v) => `<button type="button" data-${attr}="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
+    const color = c => COL[cats().indexOf(c) % COL.length];
+    const conv = i => i.amount * (rates()[i.cur] || 0) / rates()[cfg.base];
+    const money = (n, c = cfg.base) => n.toLocaleString('en-US', {maximumFractionDigits: 2}) + ' ' + c;
+    const opts = (el, list, val) => {
+        el.innerHTML = list.map(v => `<option>${esc(v)}</option>`).join('');
+        if (list.includes(val)) el.value = val
+    };
 
-const PERIODS={month:'This month',prev:'Last month',q:'3 months',year:'This year',all:'All time',custom:'Custom range'};
-function range(){
-  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=(a,b,c)=>iso(new Date(a,b,c));
-  const dates=items.map(i=>i.date).sort();
-  if(period==='prev')return[d(y,m-1,1),d(y,m,0)];
-  if(period==='q')return[d(y,m-2,1),d(y,m+1,0)];
-  if(period==='year')return[d(y,0,1),d(y,11,31)];
-  if(period==='all')return[dates[0]||iso(n),dates.at(-1)||iso(n)];
-  if(period==='custom')return[$('from').value||dates[0]||iso(n),$('to').value||iso(n)];
-  return[d(y,m,1),d(y,m+1,0)];
-}
-function render(){
-  if(tagf&&!usedTags().includes(tagf))tagf='';
-  const [a,b]=range(),list=items.filter(i=>i.date>=a&&i.date<=b&&(!tagf||(i.tags||[]).includes(tagf))).sort((x,y)=>y.date.localeCompare(x.date));
-  const sum=list.reduce((s,i)=>s+conv(i),0);
-  $('total').textContent=money(sum);
-  $('periods').innerHTML=Object.entries(PERIODS).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===period}">${v}</button>`).join('');
-  $('custom').hidden=period!=='custom';
-  const R=Object.keys(rates());
-  opts($('base'),R,cfg.base);
-  opts($('cur'),R,$('cur').value||cfg.base);
-  const old=items.find(i=>i.id===editing);
-  opts($('cat'),[...new Set([...pick(),...(old?[old.cat]:[])])],$('cat').value);
-  $('tags').innerHTML=[...new Set([...cfg.tags,...sel])].map(t=>chip('tag',t,sel.has(t))).join('');
-  $('filters').innerHTML=usedTags().length?'<span class="mute">Tag:</span>'+chip('filter','',!tagf,'All')+usedTags().map(t=>chip('filter',t,t===tagf)).join(''):'';
+    const PERIODS = {
+        month: 'This month',
+        prev: 'Last month',
+        q: '3 months',
+        year: 'This year',
+        all: 'All time',
+        custom: 'Custom range'
+    };
 
-  const by={};list.forEach(i=>by[i.cat]=(by[i.cat]||0)+conv(i));
-  let off=25,arcs='',leg='';
-  Object.entries(by).sort((x,y)=>y[1]-x[1]).forEach(([c,v])=>{
-    const p=v/sum*100;
-    arcs+=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${color(c)}" stroke-width="8" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"/>`;off-=p;
-    leg+=`<div class="li"><i style="background:${color(c)}"></i><span>${esc(c)}</span><b>${money(v)}</b><small class="mute">${Math.round(p)}%</small></div>`;
-  });
-  $('pie').innerHTML=list.length?`<div class="pie"><svg viewBox="0 0 42 42" role="img" aria-label="Expense pie chart">${arcs}</svg><div class="legend">${leg}</div></div>`:'<p class="mute">No payments in this period. Add one or pick another period.</p>';
-
-  const start=new Date(a+'T12:00'),end=new Date(b+'T12:00'),daily=(end-start)/864e5<=62,keys=[];
-  if(!daily)start.setDate(1);
-  for(let d=start;d<=end&&keys.length<600;daily?d.setDate(d.getDate()+1):d.setMonth(d.getMonth()+1))keys.push(iso(d).slice(0,daily?10:7));
-  const vals=keys.map(k=>list.filter(i=>i.date.startsWith(k)).reduce((s,i)=>s+conv(i),0)),max=Math.max(...vals,0);
-  const lab=k=>k?new Date(k.length<8?k+'-01T12:00':k+'T12:00').toLocaleDateString('en-GB',k.length<8?{month:'short',year:'numeric'}:{day:'numeric',month:'short',year:'numeric'}):'';
-  $('btitle').textContent=daily?'Spending by day':'Spending by month';
-  $('bars').innerHTML=max?`<div class="mute">Highest: ${money(max)}</div><div class="bars">${vals.map((v,i)=>`<div style="height:${v/max*100}%" title="${lab(keys[i])}: ${esc(money(v))}"></div>`).join('')}</div><div class="axis mute"><span>${lab(keys[0])}</span><span>${lab(keys.at(-1))}</span></div>`:'<p class="mute">The chart appears after the first payment in this period.</p>';
-
-  $('list').innerHTML=list.map(i=>`<div class="item"><div><b>${esc(i.cat)}</b> <span class="mute">${lab(i.date)} ${esc(i.note)} ${(i.tags||[]).map(t=>'#'+esc(t)).join(' ')}</span></div><span><b>${esc(money(i.amount,i.cur))}</b>${i.cur!==cfg.base?` <span class="mute">≈ ${esc(money(conv(i)))}</span>`:''}</span><button data-edit="${esc(i.id)}">Edit</button><button data-del="${esc(i.id)}">Delete</button></div>`).join('')||'<p class="mute">The list is empty.</p>';
-  $('cats').innerHTML=pick().map(c=>`<button data-cat="${esc(c)}" aria-label="Remove category ${esc(c)}">${esc(c)} ×</button>`).join('');
-  $('mytags').innerHTML=cfg.tags.map(t=>`<button data-rmtag="${esc(t)}" aria-label="Remove tag ${esc(t)}">${esc(t)} ×</button>`).join('')||'<span class="mute">None yet.</span>';
-  if(!$('rates').contains(document.activeElement))$('rates').innerHTML=R.filter(c=>c!=='UAH').map(c=>`<label>${esc(c)} <input type="number" step="any" min="0.000001" size="8" style="width:110px" data-rate="${esc(c)}" value="${rates()[c]}"></label>`).join('');
-}
-
-const fail=()=>$('status').textContent='The change was NOT saved. Check your connection, reload the page and try again.';
-function saveCfg(){render();store.put('settings',cfg).catch(fail)}
-function reset(){editing=null;sel.clear();$('tag').value='';$('amount').value=$('note').value='';$('ftitle').textContent='New payment';$('save').textContent='Add payment';$('cancel').hidden=true}
-$('form').onsubmit=e=>{e.preventDefault();addTag($('tag').value);
-  const id=editing||'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  const it={amount:+$('amount').value,cur:$('cur').value,cat:$('cat').value,date:$('date').value,note:$('note').value.trim(),tags:[...sel]};
-  items=[...items.filter(i=>i.id!==id),{...it,id}];reset();render();store.put(id,it).catch(fail);
-};
-$('cancel').onclick=()=>{reset();render()};
-function addTag(name){
-  const v=name.trim();if(!v)return;
-  const t=[...cfg.tags,...usedTags()].find(x=>x.toLowerCase()===v.toLowerCase())||v;
-  sel.add(t);$('tag').value='';
-  if(cfg.tags.includes(t))render();else{cfg={...cfg,tags:[...cfg.tags,t]};saveCfg()}
-}
-$('tagadd').onclick=()=>addTag($('tag').value);
-$('tag').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addTag($('tag').value)}};
-document.addEventListener('click',e=>{
-  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-  if(d.p){period=d.p;render()}
-  if(d.cat&&pick().length>1){cfg={...cfg,cats:cfg.cats.filter(c=>c!==d.cat),hidden:[...cfg.hidden,d.cat]};saveCfg()}
-  if(d.rmtag){cfg={...cfg,tags:cfg.tags.filter(x=>x!==d.rmtag)};sel.delete(d.rmtag);saveCfg()}
-  if(d.tag){sel.has(d.tag)?sel.delete(d.tag):sel.add(d.tag);render()}
-  if(d.filter!==undefined){tagf=d.filter;render()}
-  if(d.edit){const i=items.find(x=>x.id===d.edit);editing=i.id;sel.clear();(i.tags||[]).forEach(t=>sel.add(t));render();['amount','cur','cat','date','note'].forEach(k=>$(k).value=i[k]);$('ftitle').textContent='Edit payment';$('save').textContent='Save changes';$('cancel').hidden=false;$('form').scrollIntoView({block:'center'})}
-  if(d.del){if(!d.sure){d.sure=1;t.textContent='Confirm delete?';return}items=items.filter(i=>i.id!==d.del);if(editing===d.del)reset();render();store.del(d.del).catch(fail)}
-});
-function addCat(name){const v=name.trim();if(!v)return;if(!pick().includes(v)){cfg={...cfg,cats:[...new Set([...cfg.cats,v])],hidden:cfg.hidden.filter(c=>c!==v)};saveCfg()}$('cat').value=v}
-$('catform').onsubmit=e=>{e.preventDefault();addCat($('newcat').value);$('newcat').value=''};
-$('quickbtn').onclick=()=>{$('newrow').hidden=!$('newrow').hidden;$('quick').focus()};
-const quick=()=>{addCat($('quick').value);$('quick').value='';$('newrow').hidden=true};
-$('quickadd').onclick=quick;
-$('quick').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();quick()}};
-$('curform').onsubmit=e=>{e.preventDefault();const c=$('code').value.toUpperCase();if(c!=='UAH'){cfg={...cfg,rates:{...cfg.rates,[c]:+$('rate').value}};saveCfg()}e.target.reset()};
-$('rates').onchange=e=>{const v=+e.target.value;if(v>0){cfg={...cfg,rates:{...cfg.rates,[e.target.dataset.rate]:v}};saveCfg()}};
-$('base').onchange=e=>{cfg={...cfg,base:e.target.value};saveCfg()};
-$('from').onchange=$('to').onchange=render;
-
-const lock=v=>document.querySelectorAll('form:not(#login) input,form:not(#login) select,form:not(#login) button,#base').forEach(el=>el.disabled=v);
-const OLD={'Продукти':'Groceries','Житло':'Housing','Транспорт':'Transport','Кафе та ресторани':'Cafés & restaurants','Здоров’я':'Health','Розваги':'Entertainment','Одяг':'Clothing','Подорожі':'Travel','Інше':'Other'};
-function ready(msg){items=items.map(i=>({...i,cat:OLD[i.cat]||i.cat}));lock(false);$('status').textContent=msg;render()}
-const KEY='tracker-github',STORE='/contents/data.json';
-let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-let tok='',api,chain=Promise.resolve(),pending=0,failed=false,unlocked=false;
-const enc=new TextEncoder(),dec=new TextDecoder();
-const b64=u=>{let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(t)};
-const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-async function keyFrom(pw,salt){
-  const m=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
-}
-const client=(owner,repo,token)=>(path,opt={})=>fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${path}`,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
-const oops=r=>Error(r.status===401?'The token is invalid or expired. Press “Forget this device” and set it up again.':'GitHub error '+r.status);
-async function read(){
-  const r=await api(STORE);
-  if(r.status===404)return{data:{}};
-  if(!r.ok)throw oops(r);
-  const f=await r.json();let c=f.content;
-  if(f.encoding==='none'){const b=await api('/git/blobs/'+f.sha);if(!b.ok)throw oops(b);c=(await b.json()).content}
-  return{data:JSON.parse(dec.decode(unb64(c.replace(/\s/g,'')))),sha:f.sha};
-}
-// Re-read before every write, so changes made on another device are kept
-async function write(change){
-  for(let n=0;n<4;n++){
-    const {data,sha}=await read();change(data);
-    const r=await api(STORE,{method:'PUT',body:JSON.stringify({message:'Update expenses',content:b64(enc.encode(JSON.stringify(data,null,1))),sha})});
-    if(r.ok)return;
-    if(r.status!==409&&r.status!==422)throw oops(r);
-  }
-  throw Error('Write conflict');
-}
-function queue(change){
-  pending++;$('status').textContent='Saving…';
-  const p=chain.then(()=>write(change));chain=p.catch(()=>{});
-  return p.then(()=>{if(!--pending&&!failed)$('status').textContent='Saved to GitHub.'},e=>{pending--;failed=true;throw e});
-}
-store={put:(id,v)=>queue(d=>{d[id]=v}),del:id=>queue(d=>{delete d[id]})};
-async function load(){
-  await chain;
-  const {data}=await read();
-  if(pending)return;
-  cfg={...blank(),...data.settings};
-  if(data.settings&&!data.settings.ver)cfg.base='USD';
-  items=Object.entries(data).filter(([k])=>k!=='settings').map(([id,v])=>({...v,id}));
-  failed=false;ready('Synced with GitHub.');
-}
-function view(on){
-  document.querySelectorAll('section').forEach(x=>x.hidden=x.id==='loginbox'?on:!on);
-  if(!on||!saved||saved.bio||!window.PublicKeyCredential)$('bioon').hidden=true;else $('bioon').hidden=false;
-  $('logout').hidden=$('periods').hidden=$('filters').hidden=$('total').hidden=!on;
-  if(!on)$('custom').hidden=true;
-}
-function lockScreen(){
-  unlocked=false;tok='';items=[];cfg=blank();tagf='';reset();lock(true);render();view(false);
-  $('setup').hidden=!!saved;$('forget').hidden=!saved;$('bio').hidden=!saved?.bio;
-  ['owner','repo','token'].forEach(k=>$(k).required=!saved);
-  $('ltitle').textContent=saved?'Enter your password':'Connect your data repository';
-  $('status').textContent=saved?'Locked.':'Create a password of at least 8 characters.';
-}
-$('login').onsubmit=async e=>{e.preventDefault();
-  const pw=$('pass').value,btn=e.submitter;if(btn)btn.disabled=true;
-  $('status').textContent='Connecting…';
-  try{
-    if(!saved){
-      if(pw.length<8)throw Error('Use at least 8 characters.');
-      const owner=$('owner').value.trim(),repo=$('repo').value.trim(),token=$('token').value.trim();
-      api=client(owner,repo,token);tok=token;
-      const r=await api('');
-      if(!r.ok)throw Error(r.status===401?'GitHub rejected the token (401). Copy it again or create a new one.':r.status===404?`Repository ${owner}/${repo} not found (404). Check the spelling and that the token has access to it.`:`GitHub error ${r.status} while opening the repository.`);
-      if(!(await r.json()).private)throw Error('The data repository must be private.');
-      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-      const secret=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFrom(pw,salt),enc.encode(token));
-      saved={owner,repo,salt:b64(salt),iv:b64(iv),token:b64(new Uint8Array(secret))};
-      localStorage.setItem(KEY,JSON.stringify(saved));
-    }else{
-      let token;
-      try{token=dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(saved.iv)},await keyFrom(pw,unb64(saved.salt)),unb64(saved.token)))}
-      catch(x){throw Error('Wrong password.')}
-      api=client(saved.owner,saved.repo,token);tok=token;
+    function range() {
+        const n = new Date(), y = n.getFullYear(), m = n.getMonth(), d = (a, b, c) => iso(new Date(a, b, c));
+        const dates = items.map(i => i.date).sort();
+        if (period === 'prev') return [d(y, m - 1, 1), d(y, m, 0)];
+        if (period === 'q') return [d(y, m - 2, 1), d(y, m + 1, 0)];
+        if (period === 'year') return [d(y, 0, 1), d(y, 11, 31)];
+        if (period === 'all') return [dates[0] || iso(n), dates.at(-1) || iso(n)];
+        if (period === 'custom') return [$('from').value || dates[0] || iso(n), $('to').value || iso(n)];
+        return [d(y, m, 1), d(y, m + 1, 0)];
     }
-    $('pass').value=$('token').value='';
-    await enter();
-  }catch(x){$('status').textContent=x.message;$('setup').hidden=!!saved;$('forget').hidden=!saved}
-  finally{if(btn)btn.disabled=false}
-};
-$('logout').onclick=lockScreen;
-async function enter(){await load();unlocked=true;view(true);render();$('forget').hidden=true}
-const rand=n=>crypto.getRandomValues(new Uint8Array(n));
-const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
-async function passkeySecret(id,salt){
-  const c=await navigator.credentials.get({publicKey:{challenge:rand(32),allowCredentials:[{type:'public-key',id}],userVerification:'required',extensions:{prf:{eval:{first:salt}}}}});
-  return c.getClientExtensionResults().prf?.results?.first;
-}
-$('bioon').onclick=async()=>{
-  try{
-    const salt=rand(32),iv=rand(12);
-    const c=await navigator.credentials.create({publicKey:{challenge:rand(32),rp:{name:'Expense Tracker'},user:{id:rand(16),name:saved.owner,displayName:'Expense Tracker'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},extensions:{prf:{eval:{first:salt}}}}});
-    const id=new Uint8Array(c.rawId),secret=c.getClientExtensionResults().prf?.results?.first||await passkeySecret(id,salt);
-    if(!secret)throw Error('This browser can’t protect the token with a passkey.');
-    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await aes(secret),enc.encode(tok));
-    saved.bio={id:b64(id),salt:b64(salt),iv:b64(iv),token:b64(new Uint8Array(data))};
-    localStorage.setItem(KEY,JSON.stringify(saved));
-    $('bioon').hidden=true;$('status').textContent='Face ID / Touch ID is on for this device.';
-  }catch(x){$('status').textContent='Face ID / Touch ID was not enabled: '+x.message}
-};
-$('bio').onclick=async()=>{
-  try{
-    const b=saved.bio,secret=await passkeySecret(unb64(b.id),unb64(b.salt));
-    const token=dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(b.iv)},await aes(secret),unb64(b.token)));
-    api=client(saved.owner,saved.repo,token);tok=token;
-    $('status').textContent='Connecting…';await enter();
-  }catch(x){$('status').textContent=x.name==='NotAllowedError'?'Cancelled. Try again or use your password.':x.message||'Couldn’t unlock. Use your password.'}
-};
-$('forget').onclick=e=>{const t=e.target;
-  if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Confirm: forget token on this device';return}
-  delete t.dataset.sure;t.textContent='Forget this device';
-  localStorage.removeItem(KEY);saved=null;lockScreen();
-};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&unlocked&&!pending)load().catch(x=>$('status').textContent=x.message)});
-window.addEventListener('beforeunload',e=>{if(pending)e.preventDefault()});
-$('date').value=iso(new Date());
-lockScreen();
+
+    function render() {
+        if (tagf && !usedTags().includes(tagf)) tagf = '';
+        const [a, b] = range(),
+            list = items.filter(i => i.date >= a && i.date <= b && (!tagf || (i.tags || []).includes(tagf))).sort((x, y) => y.date.localeCompare(x.date));
+        const sum = list.reduce((s, i) => s + conv(i), 0);
+        $('total').textContent = money(sum);
+        $('periods').innerHTML = Object.entries(PERIODS).map(([k, v]) => `<button data-p="${k}" aria-pressed="${k === period}">${v}</button>`).join('');
+        $('custom').hidden = period !== 'custom';
+        const R = Object.keys(rates());
+        opts($('base'), R, cfg.base);
+        opts($('cur'), R, $('cur').value || cfg.base);
+        const old = items.find(i => i.id === editing);
+        opts($('cat'), [...new Set([...pick(), ...(old ? [old.cat] : [])])], $('cat').value);
+        $('tags').innerHTML = [...new Set([...cfg.tags, ...sel])].map(t => chip('tag', t, sel.has(t))).join('');
+        $('filters').innerHTML = usedTags().length ? '<span class="mute">Tag:</span>' + chip('filter', '', !tagf, 'All') + usedTags().map(t => chip('filter', t, t === tagf)).join('') : '';
+
+        const by = {};
+        list.forEach(i => by[i.cat] = (by[i.cat] || 0) + conv(i));
+        let off = 25, arcs = '', leg = '';
+        Object.entries(by).sort((x, y) => y[1] - x[1]).forEach(([c, v]) => {
+            const p = v / sum * 100;
+            arcs += `<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${color(c)}" stroke-width="8" stroke-dasharray="${p} ${100 - p}" stroke-dashoffset="${off}"/>`;
+            off -= p;
+            leg += `<div class="li"><i style="background:${color(c)}"></i><span>${esc(c)}</span><b>${money(v)}</b><small class="mute">${Math.round(p)}%</small></div>`;
+        });
+        $('pie').innerHTML = list.length ? `<div class="pie"><svg viewBox="0 0 42 42" role="img" aria-label="Expense pie chart">${arcs}</svg><div class="legend">${leg}</div></div>` : '<p class="mute">No payments in this period. Add one or pick another period.</p>';
+
+        const start = new Date(a + 'T12:00'), end = new Date(b + 'T12:00'), daily = (end - start) / 864e5 <= 62,
+            keys = [];
+        if (!daily) start.setDate(1);
+        for (let d = start; d <= end && keys.length < 600; daily ? d.setDate(d.getDate() + 1) : d.setMonth(d.getMonth() + 1)) keys.push(iso(d).slice(0, daily ? 10 : 7));
+        const vals = keys.map(k => list.filter(i => i.date.startsWith(k)).reduce((s, i) => s + conv(i), 0)),
+            max = Math.max(...vals, 0);
+        const lab = k => k ? new Date(k.length < 8 ? k + '-01T12:00' : k + 'T12:00').toLocaleDateString('en-GB', k.length < 8 ? {
+            month: 'short',
+            year: 'numeric'
+        } : {day: 'numeric', month: 'short', year: 'numeric'}) : '';
+        $('btitle').textContent = daily ? 'Spending by day' : 'Spending by month';
+        $('bars').innerHTML = max ? `<div class="mute">Highest: ${money(max)}</div><div class="bars">${vals.map((v, i) => `<div style="height:${v / max * 100}%" title="${lab(keys[i])}: ${esc(money(v))}"></div>`).join('')}</div><div class="axis mute"><span>${lab(keys[0])}</span><span>${lab(keys.at(-1))}</span></div>` : '<p class="mute">The chart appears after the first payment in this period.</p>';
+
+        $('list').innerHTML = list.map(i => `<div class="item"><div><b>${esc(i.cat)}</b> <span class="mute">${lab(i.date)} ${esc(i.note)} ${(i.tags || []).map(t => '#' + esc(t)).join(' ')}</span></div><span><b>${esc(money(i.amount, i.cur))}</b>${i.cur !== cfg.base ? ` <span class="mute">≈ ${esc(money(conv(i)))}</span>` : ''}</span><button data-edit="${esc(i.id)}">Edit</button><button data-del="${esc(i.id)}">Delete</button></div>`).join('') || '<p class="mute">The list is empty.</p>';
+        $('cats').innerHTML = pick().map(c => `<button data-cat="${esc(c)}" aria-label="Remove category ${esc(c)}">${esc(c)} ×</button>`).join('');
+        $('mytags').innerHTML = cfg.tags.map(t => `<button data-rmtag="${esc(t)}" aria-label="Remove tag ${esc(t)}">${esc(t)} ×</button>`).join('') || '<span class="mute">None yet.</span>';
+        if (!$('rates').contains(document.activeElement)) $('rates').innerHTML = R.filter(c => c !== 'UAH').map(c => `<label>${esc(c)} <input type="number" step="any" min="0.000001" size="8" style="width:110px" data-rate="${esc(c)}" value="${rates()[c]}"></label>`).join('');
+    }
+
+    const fail = () => $('status').textContent = 'The change was NOT saved. Check your connection, reload the page and try again.';
+
+    function saveCfg() {
+        render();
+        store.put('settings', cfg).catch(fail)
+    }
+
+    function reset() {
+        editing = null;
+        sel.clear();
+        $('tag').value = '';
+        $('amount').value = $('note').value = '';
+        $('ftitle').textContent = 'New payment';
+        $('save').textContent = 'Add payment';
+        $('cancel').hidden = true
+    }
+
+    $('form').onsubmit = e => {
+        e.preventDefault();
+        addTag($('tag').value);
+        const id = editing || 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const it = {
+            amount: +$('amount').value,
+            cur: $('cur').value,
+            cat: $('cat').value,
+            date: $('date').value,
+            note: $('note').value.trim(),
+            tags: [...sel]
+        };
+        items = [...items.filter(i => i.id !== id), {...it, id}];
+        reset();
+        render();
+        store.put(id, it).catch(fail);
+    };
+    $('cancel').onclick = () => {
+        reset();
+        render()
+    };
+
+    function addTag(name) {
+        const v = name.trim();
+        if (!v) return;
+        const t = [...cfg.tags, ...usedTags()].find(x => x.toLowerCase() === v.toLowerCase()) || v;
+        sel.add(t);
+        $('tag').value = '';
+        if (cfg.tags.includes(t)) render(); else {
+            cfg = {...cfg, tags: [...cfg.tags, t]};
+            saveCfg()
+        }
+    }
+
+    $('tagadd').onclick = () => addTag($('tag').value);
+    $('tag').onkeydown = e => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            addTag($('tag').value)
+        }
+    };
+    document.addEventListener('click', e => {
+        const t = e.target.closest('button');
+        if (!t) return;
+        const d = t.dataset;
+        if (d.p) {
+            period = d.p;
+            render()
+        }
+        if (d.cat && pick().length > 1) {
+            cfg = {...cfg, cats: cfg.cats.filter(c => c !== d.cat), hidden: [...cfg.hidden, d.cat]};
+            saveCfg()
+        }
+        if (d.rmtag) {
+            cfg = {...cfg, tags: cfg.tags.filter(x => x !== d.rmtag)};
+            sel.delete(d.rmtag);
+            saveCfg()
+        }
+        if (d.tag) {
+            sel.has(d.tag) ? sel.delete(d.tag) : sel.add(d.tag);
+            render()
+        }
+        if (d.filter !== undefined) {
+            tagf = d.filter;
+            render()
+        }
+        if (d.edit) {
+            const i = items.find(x => x.id === d.edit);
+            editing = i.id;
+            sel.clear();
+            (i.tags || []).forEach(t => sel.add(t));
+            render();
+            ['amount', 'cur', 'cat', 'date', 'note'].forEach(k => $(k).value = i[k]);
+            $('ftitle').textContent = 'Edit payment';
+            $('save').textContent = 'Save changes';
+            $('cancel').hidden = false;
+            $('form').scrollIntoView({block: 'center'})
+        }
+        if (d.del) {
+            if (!d.sure) {
+                d.sure = 1;
+                t.textContent = 'Confirm delete?';
+                return
+            }
+            items = items.filter(i => i.id !== d.del);
+            if (editing === d.del) reset();
+            render();
+            store.del(d.del).catch(fail)
+        }
+    });
+
+    function addCat(name) {
+        const v = name.trim();
+        if (!v) return;
+        if (!pick().includes(v)) {
+            cfg = {...cfg, cats: [...new Set([...cfg.cats, v])], hidden: cfg.hidden.filter(c => c !== v)};
+            saveCfg()
+        }
+        $('cat').value = v
+    }
+
+    $('catform').onsubmit = e => {
+        e.preventDefault();
+        addCat($('newcat').value);
+        $('newcat').value = ''
+    };
+    $('quickbtn').onclick = () => {
+        $('newrow').hidden = !$('newrow').hidden;
+        $('quick').focus()
+    };
+    const quick = () => {
+        addCat($('quick').value);
+        $('quick').value = '';
+        $('newrow').hidden = true
+    };
+    $('quickadd').onclick = quick;
+    $('quick').onkeydown = e => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            quick()
+        }
+    };
+    $('curform').onsubmit = e => {
+        e.preventDefault();
+        const c = $('code').value.toUpperCase();
+        if (c !== 'UAH') {
+            cfg = {...cfg, rates: {...cfg.rates, [c]: +$('rate').value}};
+            saveCfg()
+        }
+        e.target.reset()
+    };
+    $('rates').onchange = e => {
+        const v = +e.target.value;
+        if (v > 0) {
+            cfg = {...cfg, rates: {...cfg.rates, [e.target.dataset.rate]: v}};
+            saveCfg()
+        }
+    };
+    $('base').onchange = e => {
+        cfg = {...cfg, base: e.target.value};
+        saveCfg()
+    };
+    $('from').onchange = $('to').onchange = render;
+
+    const lock = v => document.querySelectorAll('form:not(#login) input,form:not(#login) select,form:not(#login) button,#base').forEach(el => el.disabled = v);
+    const OLD = {
+        'Продукти': 'Groceries',
+        'Житло': 'Housing',
+        'Транспорт': 'Transport',
+        'Кафе та ресторани': 'Cafés & restaurants',
+        'Здоров’я': 'Health',
+        'Розваги': 'Entertainment',
+        'Одяг': 'Clothing',
+        'Подорожі': 'Travel',
+        'Інше': 'Other'
+    };
+
+    function ready(msg) {
+        items = items.map(i => ({...i, cat: OLD[i.cat] || i.cat}));
+        lock(false);
+        $('status').textContent = msg;
+        render()
+    }
+
+    const KEY = 'tracker-github', STORE = '/contents/data.json';
+    let saved = null;
+    try {
+        saved = JSON.parse(localStorage.getItem(KEY))
+    } catch (e) {
+    }
+    let tok = '', api, chain = Promise.resolve(), pending = 0, failed = false, unlocked = false;
+    const enc = new TextEncoder(), dec = new TextDecoder();
+    const b64 = u => {
+        let t = '';
+        for (let i = 0; i < u.length; i += 32768) t += String.fromCharCode(...u.subarray(i, i + 32768));
+        return btoa(t)
+    };
+    const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+
+    async function keyFrom(pw, salt) {
+        const m = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256'}, m, {
+            name: 'AES-GCM',
+            length: 256
+        }, false, ['encrypt', 'decrypt']);
+    }
+
+    const client = (owner, repo, token) => (path, opt = {}) => fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${path}`, {
+        ...opt,
+        cache: 'no-store',
+        headers: {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json'}
+    });
+    const oops = r => Error(r.status === 401 ? 'The token is invalid or expired. Press “Forget this device” and set it up again.' : 'GitHub error ' + r.status);
+
+    async function read() {
+        const r = await api(STORE);
+        if (r.status === 404) return {data: {}};
+        if (!r.ok) throw oops(r);
+        const f = await r.json();
+        let c = f.content;
+        if (f.encoding === 'none') {
+            const b = await api('/git/blobs/' + f.sha);
+            if (!b.ok) throw oops(b);
+            c = (await b.json()).content
+        }
+        return {data: JSON.parse(dec.decode(unb64(c.replace(/\s/g, '')))), sha: f.sha};
+    }
+
+    // Re-read before every write, so changes made on another device are kept
+    async function write(change) {
+        for (let n = 0; n < 4; n++) {
+            const {data, sha} = await read();
+            change(data);
+            const r = await api(STORE, {
+                method: 'PUT',
+                body: JSON.stringify({
+                    message: 'Update expenses',
+                    content: b64(enc.encode(JSON.stringify(data, null, 1))),
+                    sha
+                })
+            });
+            if (r.ok) return;
+            if (r.status !== 409 && r.status !== 422) throw oops(r);
+        }
+        throw Error('Write conflict');
+    }
+
+    function queue(change) {
+        pending++;
+        $('status').textContent = 'Saving…';
+        const p = chain.then(() => write(change));
+        chain = p.catch(() => {
+        });
+        return p.then(() => {
+            if (!--pending && !failed) $('status').textContent = 'Saved to GitHub.'
+        }, e => {
+            pending--;
+            failed = true;
+            throw e
+        });
+    }
+
+    store = {
+        put: (id, v) => queue(d => {
+            d[id] = v
+        }), del: id => queue(d => {
+            delete d[id]
+        })
+    };
+
+    async function load() {
+        await chain;
+        const {data} = await read();
+        if (pending) return;
+        cfg = {...blank(), ...data.settings};
+        if (data.settings && !data.settings.ver) cfg.base = 'USD';
+        items = Object.entries(data).filter(([k]) => k !== 'settings').map(([id, v]) => ({...v, id}));
+        failed = false;
+        ready('Synced with GitHub.');
+    }
+
+    function view(on) {
+        document.querySelectorAll('section').forEach(x => x.hidden = x.id === 'loginbox' ? on : !on);
+        if (!on || !saved || saved.bio || !window.PublicKeyCredential) $('bioon').hidden = true; else $('bioon').hidden = false;
+        $('logout').hidden = $('periods').hidden = $('filters').hidden = $('total').hidden = !on;
+        if (!on) $('custom').hidden = true;
+    }
+
+    function lockScreen() {
+        unlocked = false;
+        tok = '';
+        items = [];
+        cfg = blank();
+        tagf = '';
+        reset();
+        lock(true);
+        render();
+        view(false);
+        $('setup').hidden = !!saved;
+        $('forget').hidden = !saved;
+        $('bio').hidden = !saved?.bio;
+        ['owner', 'repo', 'token'].forEach(k => $(k).required = !saved);
+        $('ltitle').textContent = saved ? 'Enter your password' : 'Connect your data repository';
+        $('status').textContent = saved ? 'Locked.' : 'Create a password of at least 8 characters.';
+    }
+
+    $('login').onsubmit = async e => {
+        e.preventDefault();
+        const pw = $('pass').value, btn = e.submitter;
+        if (btn) btn.disabled = true;
+        $('status').textContent = 'Connecting…';
+        try {
+            if (!saved) {
+                if (pw.length < 8) throw Error('Use at least 8 characters.');
+                const owner = $('owner').value.trim(), repo = $('repo').value.trim(), token = $('token').value.trim();
+                api = client(owner, repo, token);
+                tok = token;
+                const r = await api('');
+                if (!r.ok) throw Error(r.status === 401 ? 'GitHub rejected the token (401). Copy it again or create a new one.' : r.status === 404 ? `Repository ${owner}/${repo} not found (404). Check the spelling and that the token has access to it.` : `GitHub error ${r.status} while opening the repository.`);
+                if (!(await r.json()).private) throw Error('The data repository must be private.');
+                const salt = crypto.getRandomValues(new Uint8Array(16)),
+                    iv = crypto.getRandomValues(new Uint8Array(12));
+                const secret = await crypto.subtle.encrypt({
+                    name: 'AES-GCM',
+                    iv
+                }, await keyFrom(pw, salt), enc.encode(token));
+                saved = {owner, repo, salt: b64(salt), iv: b64(iv), token: b64(new Uint8Array(secret))};
+                localStorage.setItem(KEY, JSON.stringify(saved));
+            } else {
+                let token;
+                try {
+                    token = dec.decode(await crypto.subtle.decrypt({
+                        name: 'AES-GCM',
+                        iv: unb64(saved.iv)
+                    }, await keyFrom(pw, unb64(saved.salt)), unb64(saved.token)))
+                } catch (x) {
+                    throw Error('Wrong password.')
+                }
+                api = client(saved.owner, saved.repo, token);
+                tok = token;
+            }
+            $('pass').value = $('token').value = '';
+            await enter();
+        } catch (x) {
+            $('status').textContent = x.message;
+            $('setup').hidden = !!saved;
+            $('forget').hidden = !saved
+        } finally {
+            if (btn) btn.disabled = false
+        }
+    };
+    $('logout').onclick = lockScreen;
+
+    async function enter() {
+        await load();
+        unlocked = true;
+        view(true);
+        render();
+        $('forget').hidden = true
+    }
+
+    const rand = n => crypto.getRandomValues(new Uint8Array(n));
+    const aes = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+
+    async function passkeySecret(id, salt) {
+        const c = await navigator.credentials.get({
+            publicKey: {
+                challenge: rand(32),
+                allowCredentials: [{type: 'public-key', id}],
+                userVerification: 'required',
+                extensions: {prf: {eval: {first: salt}}}
+            }
+        });
+        return c.getClientExtensionResults().prf?.results?.first;
+    }
+
+    $('bioon').onclick = async () => {
+        try {
+            const salt = rand(32), iv = rand(12);
+            const c = await navigator.credentials.create({
+                publicKey: {
+                    challenge: rand(32),
+                    rp: {name: 'Expense Tracker'},
+                    user: {id: rand(16), name: saved.owner, displayName: 'Expense Tracker'},
+                    pubKeyCredParams: [{type: 'public-key', alg: -7}, {type: 'public-key', alg: -257}],
+                    authenticatorSelection: {
+                        authenticatorAttachment: 'platform',
+                        userVerification: 'required',
+                        residentKey: 'preferred'
+                    },
+                    extensions: {prf: {eval: {first: salt}}}
+                }
+            });
+            const id = new Uint8Array(c.rawId),
+                secret = c.getClientExtensionResults().prf?.results?.first || await passkeySecret(id, salt);
+            if (!secret) throw Error('This browser can’t protect the token with a passkey.');
+            const data = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await aes(secret), enc.encode(tok));
+            saved.bio = {id: b64(id), salt: b64(salt), iv: b64(iv), token: b64(new Uint8Array(data))};
+            localStorage.setItem(KEY, JSON.stringify(saved));
+            $('bioon').hidden = true;
+            $('status').textContent = 'Face ID / Touch ID is on for this device.';
+        } catch (x) {
+            $('status').textContent = 'Face ID / Touch ID was not enabled: ' + x.message
+        }
+    };
+    $('bio').onclick = async () => {
+        try {
+            const b = saved.bio, secret = await passkeySecret(unb64(b.id), unb64(b.salt));
+            const token = dec.decode(await crypto.subtle.decrypt({
+                name: 'AES-GCM',
+                iv: unb64(b.iv)
+            }, await aes(secret), unb64(b.token)));
+            api = client(saved.owner, saved.repo, token);
+            tok = token;
+            $('status').textContent = 'Connecting…';
+            await enter();
+        } catch (x) {
+            $('status').textContent = x.name === 'NotAllowedError' ? 'Cancelled. Try again or use your password.' : x.message || 'Couldn’t unlock. Use your password.'
+        }
+    };
+    $('forget').onclick = e => {
+        const t = e.target;
+        if (!t.dataset.sure) {
+            t.dataset.sure = 1;
+            t.textContent = 'Confirm: forget token on this device';
+            return
+        }
+        delete t.dataset.sure;
+        t.textContent = 'Forget this device';
+        localStorage.removeItem(KEY);
+        saved = null;
+        lockScreen();
+    };
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && unlocked && !pending) load().catch(x => $('status').textContent = x.message)
+    });
+    window.addEventListener('beforeunload', e => {
+        if (pending) e.preventDefault()
+    });
+    $('date').value = iso(new Date());
+    lockScreen();
 </script>
 </body>
 </html>
