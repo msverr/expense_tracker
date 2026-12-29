@@ -379,7 +379,7 @@
     function render() {
         if (tagf && !usedTags().includes(tagf)) tagf = '';
         const [a, b] = range(),
-            list = items.filter(i => i.date >= a && i.date <= b && (!tagf || (i.tags || []).includes(tagf))).sort((x, y) => y.date.localeCompare(x.date));
+            list = items.filter(i => i.date >= a && i.date <= b && (!tagf || (i.tags || []).includes(tagf))).sort((x, y) => y.date.localeCompare(x.date) || y.id.localeCompare(x.id));
         const sum = list.reduce((s, i) => s + conv(i), 0);
         $('total').textContent = money(sum);
         $('periods').innerHTML = Object.entries(PERIODS).map(([k, v]) => `<button data-p="${k}" aria-pressed="${k === period}">${v}</button>`).join('');
