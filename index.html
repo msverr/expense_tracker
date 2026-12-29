@@ -311,7 +311,7 @@
             </form>
             <p>Tags</p>
             <div class="row" id="mytags"></div>
-            <p>Value of 1 unit of each currency in hryvnias (UAH) <span class="mute">(approximate starting rates, December 2026)</span>
+            <p>Value of 1 unit of each currency in US dollars (USD) <span class="mute">(approximate starting rates, December 2026)</span>
             </p>
             <div class="row" id="rates"></div>
             <form id="curform" class="row" style="display:flex;margin-top:8px"><input id="code"
@@ -323,8 +323,8 @@
                                                                                                        type="number"
                                                                                                        step="any"
                                                                                                        min="0.000001"
-                                                                                                       placeholder="Rate in UAH"
-                                                                                                       aria-label="Rate in UAH"
+                                                                                                       placeholder="Rate in USD"
+                                                                                                       aria-label="Rate in USD"
                                                                                                        required>
                 <button>Add currency</button>
             </form>
@@ -335,10 +335,11 @@
     const $ = id => document.getElementById(id);
     const DEF = ['Groceries', 'Housing', 'Transport', 'Cafés & restaurants', 'Health', 'Entertainment', 'Clothing', 'Travel', 'Other'];
     const COL = ['#2f6fe0', '#e0702f', '#1a9c76', '#b4489e', '#d4a017', '#d6455d', '#6a5acd', '#2a9fc0', '#7a8a2a', '#8c6a55'];
-    const RATES = {UAH: 1, USD: 45.24, EUR: 48.4, ALL: 0.541, GBP: 57.8, PLN: 10.9, CHF: 52};
-    const blank = () => ({cats: [], tags: [], hidden: [], rates: {}, base: 'USD', ver: 2});
+    const UAH_RATES = {UAH: 1, USD: 45.24, EUR: 48.4, ALL: 0.541, GBP: 57.8, PLN: 10.9, CHF: 52};
+    const blank = () => ({cats: [], tags: [], hidden: [], rates: {}, base: 'USD', ver: 3});
     const sel = new Set();
     let tagf = '';
+    const RATES = Object.fromEntries(Object.entries(UAH_RATES).map(([c, v]) => [c, v / UAH_RATES.USD]));
     let items = [], cfg = blank(), period = 'month', editing = null, store = null;
     const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
     const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -418,7 +419,7 @@
         $('list').innerHTML = list.map(i => `<div class="item"><div><b>${esc(i.cat)}</b> <span class="mute">${lab(i.date)} ${esc(i.note)} ${(i.tags || []).map(t => '#' + esc(t)).join(' ')}</span></div><span><b>${esc(money(i.amount, i.cur))}</b>${i.cur !== cfg.base ? ` <span class="mute">≈ ${esc(money(conv(i)))}</span>` : ''}</span><button data-edit="${esc(i.id)}">Edit</button><button data-del="${esc(i.id)}">Delete</button></div>`).join('') || '<p class="mute">The list is empty.</p>';
         $('cats').innerHTML = pick().map(c => `<button data-cat="${esc(c)}" aria-label="Remove category ${esc(c)}">${esc(c)} ×</button>`).join('');
         $('mytags').innerHTML = cfg.tags.map(t => `<button data-rmtag="${esc(t)}" aria-label="Remove tag ${esc(t)}">${esc(t)} ×</button>`).join('') || '<span class="mute">None yet.</span>';
-        if (!$('rates').contains(document.activeElement)) $('rates').innerHTML = R.filter(c => c !== 'UAH').map(c => `<label>${esc(c)} <input type="number" step="any" min="0.000001" size="8" style="width:110px" data-rate="${esc(c)}" value="${rates()[c]}"></label>`).join('');
+        if (!$('rates').contains(document.activeElement)) $('rates').innerHTML = R.filter(c => c !== 'USD').map(c => `<label>${esc(c)} <input type="number" step="any" min="0.000001" size="8" style="width:110px" data-rate="${esc(c)}" value="${+rates()[c].toPrecision(5)}"></label>`).join('');
     }
 
     const fail = () => $('status').textContent = 'The change was NOT saved. Check your connection, reload the page and try again.';
@@ -563,7 +564,7 @@
     $('curform').onsubmit = e => {
         e.preventDefault();
         const c = $('code').value.toUpperCase();
-        if (c !== 'UAH') {
+        if (c !== 'USD') {
             cfg = {...cfg, rates: {...cfg.rates, [c]: +$('rate').value}};
             saveCfg()
         }
@@ -693,7 +694,13 @@
         const {data} = await read();
         if (pending) return;
         cfg = {...blank(), ...data.settings};
-        if (data.settings && !data.settings.ver) cfg.base = 'USD';
+        const old = data.settings;
+        if (old && !(old.ver >= 3)) { // rates used to be saved in hryvnias: convert to USD
+            if (!old.ver) cfg.base = 'USD';
+            const u = {...UAH_RATES, ...old.rates};
+            cfg.rates = Object.fromEntries(Object.entries(u).map(([c, v]) => [c, v / u.USD]));
+            cfg.ver = 3;
+        }
         items = Object.entries(data).filter(([k]) => k !== 'settings').map(([id, v]) => ({...v, id}));
         failed = false;
         ready('Synced with GitHub.');
